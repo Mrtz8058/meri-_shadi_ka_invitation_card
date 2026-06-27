@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofia &amp; Adrian — Our Wedding</title>
+<meta name="description" content="You are lovingly invited to the wedding of Sofia &amp; Adrian, November 14th, 2026 at The Olive Grove Estate.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<!-- ============ NOISE / GRAIN OVERLAY ============ -->
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- ============ AMBIENT BACKGROUND (shared across page) ============ -->
+<div class="ambient-bg" aria-hidden="true">
+  <canvas id="particles-canvas"></canvas>
+  <div class="blob blob--one"></div>
+  <div class="blob blob--two"></div>
+  <div class="blob blob--three"></div>
+  <div class="glow-light glow-light--one"></div>
+  <div class="glow-light glow-light--two"></div>
+</div>
+
+<!-- ============ ROSE PETALS + SPARKLES LAYER (triggered on open) ============ -->
+<div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+<div class="sparkles-layer" id="sparklesLayer" aria-hidden="true"></div>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__initials">
+      <span class="loader__letter">S</span>
+      <i class="fa-solid fa-heart loader__heart"></i>
+      <span class="loader__letter">A</span>
+    </div>
+    <p class="loader__tagline">A celebration, slowly unfolding</p>
+    <div class="loader__bar">
+      <div class="loader__bar-fill" id="loaderFill"></div>
+    </div>
+    <span class="loader__pct" id="loaderPct">0%</span>
+  </div>
+</div>
+
+<!-- ============ PAPER UNFOLD TRANSITION OVERLAY ============ -->
+<div class="unfold-overlay" id="unfoldOverlay" aria-hidden="true">
+  <div class="unfold-panel unfold-panel--tl"></div>
+  <div class="unfold-panel unfold-panel--tr"></div>
+  <div class="unfold-panel unfold-panel--bl"></div>
+  <div class="unfold-panel unfold-panel--br"></div>
+  <div class="unfold-seal">
+    <i class="fa-solid fa-heart"></i>
+  </div>
+</div>
+
+<!-- ============ SCROLL PROGRESS DOTS ============ -->
+<nav class="dot-nav" id="dotNav" aria-label="Section navigation">
+  <button data-target="#hero" class="dot-nav__dot is-active" aria-label="Hero"></button>
+  <button data-target="#invitation" class="dot-nav__dot" aria-label="Invitation"></button>
+  <button data-target="#story" class="dot-nav__dot" aria-label="Our Story"></button>
+  <button data-target="#gallery" class="dot-nav__dot" aria-label="Gallery"></button>
+  <button data-target="#schedule" class="dot-nav__dot" aria-label="Schedule"></button>
+  <button data-target="#venue" class="dot-nav__dot" aria-label="Venue"></button>
+  <button data-target="#family" class="dot-nav__dot" aria-label="Family"></button>
+  <button data-target="#rsvp" class="dot-nav__dot" aria-label="RSVP"></button>
+</nav>
+
+<!-- ============ FLOATING MUSIC PLAYER ============ -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-player__vinyl" id="musicToggle" aria-label="Play wedding music">
+    <i class="fa-solid fa-music"></i>
+  </button>
+  <span class="music-player__label">Our Song</span>
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/wedding-music.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<main id="mainContent">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__bg-image" id="heroParallax"></div>
+    <div class="hero__veil"></div>
+
+    <div class="hero__floral hero__floral--tl" aria-hidden="true">
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><use href="#floral-corner"></use></svg>
+    </div>
+    <div class="hero__floral hero__floral--br" aria-hidden="true">
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><use href="#floral-corner"></use></svg>
+    </div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow reveal" data-reveal="fade-down">Together with their families</p>
+      <h1 class="hero__title reveal" data-reveal="fade-up">Our Wedding</h1>
+
+      <div class="hero__names reveal" data-reveal="scale-blur">
+        <span class="hero__name">Sofia</span>
+        <i class="fa-solid fa-heart hero__heart-icon"></i>
+        <span class="hero__name">Adrian</span>
+      </div>
+
+      <p class="hero__date reveal" data-reveal="fade-up">Saturday, the 14th of November, 2026 &middot; Lake Como, Italy</p>
+
+      <div class="countdown reveal" data-reveal="fade-up" id="countdown" aria-label="Countdown to the wedding">
+        <div class="countdown__unit">
+          <div class="countdown__flip" data-unit="days"><span class="countdown__digit">00</span></div>
+          <span class="countdown__label">Days</span>
+        </div>
+        <div class="countdown__unit">
+          <div class="countdown__flip" data-unit="hours"><span class="countdown__digit">00</span></div>
+          <span class="countdown__label">Hours</span>
+        </div>
+        <div class="countdown__unit">
+          <div class="countdown__flip" data-unit="minutes"><span class="countdown__digit">00</span></div>
+          <span class="countdown__label">Minutes</span>
+        </div>
+        <div class="countdown__unit">
+          <div class="countdown__flip" data-unit="seconds"><span class="countdown__digit">00</span></div>
+          <span class="countdown__label">Seconds</span>
+        </div>
+      </div>
+
+      <button class="btn btn--gold btn--magnetic reveal" data-reveal="fade-up" id="openInvitationBtn">
+        <span>Open Invitation</span>
+        <i class="fa-solid fa-envelope-open-text"></i>
+      </button>
+    </div>
+
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ============ INVITATION CARD ============ -->
+  <section class="invitation" id="invitation">
+    <div class="section-kicker" data-reveal="fade-up">The Invitation</div>
+
+    <div class="invite-card" data-reveal="scale-blur">
+      <div class="invite-card__glow" aria-hidden="true"></div>
+      <div class="invite-card__corner invite-card__corner--tl"><svg viewBox="0 0 100 100"><use href="#floral-corner-small"></use></svg></div>
+      <div class="invite-card__corner invite-card__corner--tr"><svg viewBox="0 0 100 100"><use href="#floral-corner-small"></use></svg></div>
+      <div class="invite-card__corner invite-card__corner--bl"><svg viewBox="0 0 100 100"><use href="#floral-corner-small"></use></svg></div>
+      <div class="invite-card__corner invite-card__corner--br"><svg viewBox="0 0 100 100"><use href="#floral-corner-small"></use></svg></div>
+
+      <p class="invite-card__pre">Request the honour of your presence</p>
+
+      <div class="invite-card__names">
+        <h2>Sofia Whitfield</h2>
+        <i class="fa-solid fa-heart"></i>
+        <h2>Adrian Castillo</h2>
+      </div>
+
+      <p class="invite-card__quote">&ldquo;Two souls, one journey &mdash; a lifetime of golden sunsets ahead.&rdquo;</p>
+
+      <div class="invite-card__divider"><span></span><i class="fa-solid fa-ring"></i><span></span></div>
+
+      <div class="invite-card__details">
+        <div class="invite-card__detail">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>14th November, 2026</span>
+        </div>
+        <div class="invite-card__detail">
+          <i class="fa-solid fa-clock"></i>
+          <span>5:00 in the evening</span>
+        </div>
+        <div class="invite-card__detail">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>The Olive Grove Estate, Lake Como</span>
+        </div>
+        <div class="invite-card__detail">
+          <i class="fa-solid fa-shirt"></i>
+          <span>Garden Formal &middot; Warm Earth Tones</span>
+        </div>
+      </div>
+
+      <div class="invite-card__actions">
+        <a href="#rsvp" class="btn btn--gold btn--small btn--ripple">
+          <span>RSVP</span><i class="fa-solid fa-heart"></i>
+        </a>
+        <a href="#venue" class="btn btn--outline btn--small btn--ripple">
+          <span>View Map</span><i class="fa-solid fa-map-location-dot"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OUR STORY ============ -->
+  <section class="story" id="story">
+    <div class="section-kicker" data-reveal="fade-up">Our Story</div>
+    <h2 class="section-title" data-reveal="fade-up">Every love has a beginning</h2>
+
+    <div class="story__line" aria-hidden="true"></div>
+
+    <div class="story__timeline">
+
+      <article class="story__item" data-reveal="fade-right">
+        <div class="story__icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+        <div class="story__card">
+          <span class="story__year">Autumn 2023</span>
+          <h3>First Meet</h3>
+          <p>A mutual friend's rooftop dinner, one empty chair, and a conversation that outlasted the candles.</p>
+        </div>
+      </article>
+
+      <article class="story__item story__item--right" data-reveal="fade-left">
+        <div class="story__icon"><i class="fa-solid fa-mug-hot"></i></div>
+        <div class="story__card">
+          <span class="story__year">Three Days Later</span>
+          <h3>First Coffee</h3>
+          <p>A "quick coffee" that ran four hours past closing, while the barista swept the floor around them.</p>
+        </div>
+      </article>
+
+      <article class="story__item" data-reveal="fade-right">
+        <div class="story__icon"><i class="fa-solid fa-mountain-sun"></i></div>
+        <div class="story__card">
+          <span class="story__year">Summer 2025</span>
+          <h3>The Proposal</h3>
+          <p>A cliffside trail, a sky on fire, and a question asked just as the sun touched the water.</p>
+        </div>
+      </article>
+
+      <article class="story__item story__item--right" data-reveal="fade-left">
+        <div class="story__icon"><i class="fa-solid fa-ring"></i></div>
+        <div class="story__card">
+          <span class="story__year">Winter 2025</span>
+          <h3>Engagement</h3>
+          <p>Both families together for the first time &mdash; and somehow, it felt like they'd always known each other.</p>
+        </div>
+      </article>
+
+      <article class="story__item" data-reveal="fade-right">
+        <div class="story__icon"><i class="fa-solid fa-heart-circle-check"></i></div>
+        <div class="story__card">
+          <span class="story__year">14 November 2026</span>
+          <h3>The Wedding</h3>
+          <p>The next chapter begins &mdash; and we would be so happy for you to be there when it does.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="gallery" id="gallery">
+    <div class="section-kicker" data-reveal="fade-up">Gallery</div>
+    <h2 class="section-title" data-reveal="fade-up">Moments worth keeping</h2>
+
+    <div class="gallery__grid" id="galleryGrid">
+      <!-- populated by script.js, masonry via CSS columns -->
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close gallery image"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+    <img src="" alt="" id="lightboxImg" class="lightbox__img">
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- ============ EVENT TIMELINE / SCHEDULE ============ -->
+  <section class="schedule" id="schedule">
+    <div class="section-kicker" data-reveal="fade-up">The Day Of</div>
+    <h2 class="section-title" data-reveal="fade-up">Wedding Day Schedule</h2>
+
+    <div class="schedule__list">
+      <div class="schedule__item" data-reveal="fade-up">
+        <div class="schedule__time">4:30 PM</div>
+        <div class="schedule__dot"><i class="fa-solid fa-door-open"></i></div>
+        <div class="schedule__text"><h3>Guest Arrival</h3><p>Welcome drinks on the terrace</p></div>
+      </div>
+      <div class="schedule__item" data-reveal="fade-up">
+        <div class="schedule__time">5:00 PM</div>
+        <div class="schedule__dot"><i class="fa-solid fa-rings-wedding"></i></div>
+        <div class="schedule__text"><h3>Ceremony</h3><p>Beneath the olive trees</p></div>
+      </div>
+      <div class="schedule__item" data-reveal="fade-up">
+        <div class="schedule__time">6:00 PM</div>
+        <div class="schedule__dot"><i class="fa-solid fa-martini-glass-citrus"></i></div>
+        <div class="schedule__text"><h3>Cocktail Hour</h3><p>Golden hour by the lake</p></div>
+      </div>
+      <div class="schedule__item" data-reveal="fade-up">
+        <div class="schedule__time">7:00 PM</div>
+        <div class="schedule__dot"><i class="fa-solid fa-utensils"></i></div>
+        <div class="schedule__text"><h3>Reception &amp; Dinner</h3><p>Under string lights</p></div>
+      </div>
+      <div class="schedule__item" data-reveal="fade-up">
+        <div class="schedule__time">9:00 PM</div>
+        <div class="schedule__dot"><i class="fa-solid fa-music"></i></div>
+        <div class="schedule__text"><h3>First Dance &amp; Party</h3><p>The night truly begins</p></div>
+      </div>
+      <div class="schedule__item" data-reveal="fade-up">
+        <div class="schedule__time">11:00 PM</div>
+        <div class="schedule__dot"><i class="fa-solid fa-star"></i></div>
+        <div class="schedule__text"><h3>Send-Off</h3><p>Sparklers under the stars</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VENUE ============ -->
+  <section class="venue" id="venue">
+    <div class="venue__media" data-reveal="fade-right">
+      <img src="https://picsum.photos/seed/oliveestate/900/700" alt="The Olive Grove Estate at sunset" loading="lazy">
+    </div>
+    <div class="venue__info" data-reveal="fade-left">
+      <div class="section-kicker">The Venue</div>
+      <h2 class="section-title">The Olive Grove Estate</h2>
+      <p class="venue__address"><i class="fa-solid fa-location-dot"></i> Via dei Ulivi 12, Lake Como, Italy</p>
+      <p class="venue__copy">A century-old estate overlooking the lake, where terraced gardens meet warm stone terraces &mdash; chosen for the way the light falls right before dusk.</p>
+      <div class="venue__map">
+        <iframe
+          title="Map to The Olive Grove Estate, Lake Como"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Lake+Como,+Italy&output=embed">
+        </iframe>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Lake+Como+Italy" target="_blank" rel="noopener" class="btn btn--gold btn--small btn--ripple">
+        <span>Get Directions</span><i class="fa-solid fa-diamond-turn-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ FAMILY ============ -->
+  <section class="family" id="family">
+    <div class="section-kicker" data-reveal="fade-up">With Love</div>
+    <h2 class="section-title" data-reveal="fade-up">Our Families</h2>
+
+    <div class="family__grid">
+      <div class="family__card" data-reveal="fade-right">
+        <div class="family__divider-icon"><i class="fa-solid fa-venus"></i></div>
+        <h3>Parents of the Bride</h3>
+        <p class="family__names">Daniel &amp; Maria Whitfield</p>
+        <p class="family__note">Who raised her to choose love bravely, every time.</p>
+      </div>
+      <div class="family__card" data-reveal="fade-left">
+        <div class="family__divider-icon"><i class="fa-solid fa-mars"></i></div>
+        <h3>Parents of the Groom</h3>
+        <p class="family__names">Robert &amp; Elena Castillo</p>
+        <p class="family__note">Who taught him that home is a person, not a place.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section class="rsvp" id="rsvp">
+    <div class="section-kicker" data-reveal="fade-up">Kindly Reply By Oct 1st</div>
+    <h2 class="section-title" data-reveal="fade-up">Will You Join Us?</h2>
+
+    <form class="rsvp__form" id="rsvpForm" data-reveal="scale-blur" novalidate>
+      <div class="field-group">
+        <input type="text" id="rsvpName" name="name" required placeholder=" ">
+        <label for="rsvpName">Full Name</label>
+        <span class="field-error" id="errName">Please tell us your name</span>
+      </div>
+
+      <div class="field-group">
+        <input type="number" id="rsvpGuests" name="guests" min="1" max="10" required placeholder=" ">
+        <label for="rsvpGuests">Number of Guests</label>
+        <span class="field-error" id="errGuests">Please enter how many guests</span>
+      </div>
+
+      <div class="field-group">
+        <input type="tel" id="rsvpPhone" name="phone" required placeholder=" ">
+        <label for="rsvpPhone">Phone Number</label>
+        <span class="field-error" id="errPhone">Please enter a valid phone number</span>
+      </div>
+
+      <div class="field-group field-group--full">
+        <textarea id="rsvpMessage" name="message" rows="3" placeholder=" "></textarea>
+        <label for="rsvpMessage">Message for the Couple (optional)</label>
+      </div>
+
+      <button type="submit" class="btn btn--gold btn--ripple rsvp__submit">
+        <span>Send RSVP</span><i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+
+    <div class="rsvp__success" id="rsvpSuccess" aria-hidden="true">
+      <div class="rsvp__success-icon"><i class="fa-solid fa-check"></i></div>
+      <h3>Thank You!</h3>
+      <p>Your reply has been received with so much love. We cannot wait to celebrate with you.</p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__monogram">S <i class="fa-solid fa-heart"></i> A</div>
+    <p class="footer__names">Sofia &amp; Adrian</p>
+    <p class="footer__date">14 . 11 . 2026</p>
+    <p class="footer__hashtag">#SofiaAndAdrian</p>
+    <div class="footer__icons">
+      <i class="fa-solid fa-camera"></i>
+      <i class="fa-solid fa-gift"></i>
+      <i class="fa-solid fa-heart"></i>
+    </div>
+    <p class="footer__credit">Made with love for two hearts becoming one.</p>
+  </footer>
+
+</main>
+
+<!-- ============ SVG SPRITE DEFS (floral decorations, reused) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="floral-corner">
+      <path d="M10 150 C 10 100, 10 60, 40 35 C 55 22, 75 22, 85 35 C 95 48, 90 65, 75 70 C 90 60, 110 62, 118 78 C 126 94, 118 112, 100 115 C 118 110, 135 122, 135 140" fill="none" stroke="var(--gold)" stroke-width="1.4" opacity="0.55"/>
+      <circle cx="40" cy="35" r="5" fill="var(--rose-gold)" opacity="0.6"/>
+      <circle cx="85" cy="35" r="4" fill="var(--gold)" opacity="0.55"/>
+      <circle cx="118" cy="78" r="4.5" fill="var(--terracotta)" opacity="0.55"/>
+      <circle cx="100" cy="115" r="3.5" fill="var(--rose-gold)" opacity="0.5"/>
+      <path d="M20 145 q 8 -18 22 -10 q -4 18 -22 10" fill="var(--olive)" opacity="0.4"/>
+    </g>
+    <g id="floral-corner-small">
+      <path d="M5 95 C 5 65, 5 40, 25 22 C 35 14, 48 14, 54 22 C 60 30, 57 41, 47 44 C 57 38, 70 39, 75 49 C 80 59, 75 70, 63 72" fill="none" stroke="var(--gold)" stroke-width="1.3" opacity="0.6"/>
+      <circle cx="25" cy="22" r="3.2" fill="var(--rose-gold)" opacity="0.65"/>
+      <circle cx="54" cy="22" r="2.6" fill="var(--gold)" opacity="0.6"/>
+      <circle cx="75" cy="49" r="2.8" fill="var(--terracotta)" opacity="0.6"/>
+    </g>
+  </defs>
+</svg>
+
+<script src="app.js"></script>
+</body>
+</html>
